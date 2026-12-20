@@ -57,7 +57,7 @@ function Home() {
         <div className="demo-mode-banner">
           <span className="banner-icon">⚠️</span>
           <span><strong>Demo Mode:</strong> Supabase not configured. Sign in with any credentials to test.</span>
-          <a href="https://github.com/your-repo/filer#setup" target="_blank" rel="noopener noreferrer" className="banner-link">Setup Guide →</a>
+          <a href="https://github.com/SohamVaity/Filer#setup" target="_blank" rel="noopener noreferrer" className="banner-link">Setup Guide →</a>
         </div>
       )}
 
@@ -87,7 +87,7 @@ export default function App() {
   }, [darkMode]);
 
   return (
-    <Router>
+    <Router basename="/Filer">
       <AuthProvider>
         <div className="app-container">
           <Routes>

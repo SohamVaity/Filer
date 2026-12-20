@@ -1,6 +1,29 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <meta http-equiv="refresh" content="0; url=/filer/" />
+    <meta charset="utf-8" />
+    <title>Filer - PDF Toolkit</title>
   </head>
+  <body>
+    <h1>Filer</h1>
+    <p>Page not found. <a href="/Filer">Return to home</a>.</p>
+    <script>
+      // GitHub Pages case-preserving redirect
+      // Capture the deep route under /Filer/ and redirect into
+      // /Filer/?p=... so index.html can restore it before React mounts.
+      const path = window.location.pathname;
+      let p = '';
+      if (path.startsWith('/Filer/')) {
+        p = path.slice(6); // e.g. '/watermark' (keeps leading slash)
+      } else if (path === '/Filer') {
+        p = '';
+      } else {
+        p = path;
+      }
+      const target =
+        '/Filer/?p=' +
+        encodeURIComponent(p + window.location.search + window.location.hash);
+      window.location.replace(target);
+    </script>
+  </body>
 </html>

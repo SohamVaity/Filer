@@ -2,17 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="icon" href="/Filer/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#95f594" />
     <meta name="description" content="Filer - Your Professional PDF Toolkit. Convert, merge, split, compress, and process PDF files with ease." />
     <meta name="author" content="Soham Vaity" />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <link rel="apple-touch-icon" href="/Filer/logo192.png" />
+    <link rel="manifest" href="/Filer/manifest.json" />
     <title>Filer - PDF Toolkit</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
+    <script>
+      // GitHub Pages case-preserving redirect
+      // Read ?p= pathname from query string and restore to /Filer/... before React mounts.
+      const urlParams = new URLSearchParams(window.location.search);
+      const p = urlParams.get('p');
+      if (p) {
+        const fullPath = '/Filer' + p;
+        window.history.replaceState({path: fullPath}, '', fullPath);
+      }
+    </script>
   </body>
 </html>
